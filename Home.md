@@ -1,3 +1,1 @@
-Welcome to the kernel wiki!
-
-테스트
+[Raspberry Pi Boot Sequence](https://github.com/iamroot12b/kernel/wiki/Raspberry-Pi-Boot-Sequence)
