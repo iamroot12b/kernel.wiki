@@ -75,7 +75,9 @@ RPi2의 물리적 메모리의 위치는 현철씨가 말씀하셨듯 0번지가
 #define ARMCTRL_TIMER0_1_BASE    (ARM_BASE + 0x400)           /* Timer 0 and 1 */
 #define ARMCTRL_0_SBM_BASE       (ARM_BASE + 0x800)           /* User 0 (ARM)'s Semaphores Doorbells and Mailboxes */
 #define ARMCTRL_0_BELL_BASE      (ARMCTRL_0_SBM_BASE + 0x40)  /* User 0 (ARM)'s Doorbell */
-#define ARMCTRL_0_MAIL0_BASE     (ARMCTRL_0_SBM_BASE + 0x80)  /* User 0 (ARM)'s Mailbox 0 */아래는 유용한 정보만 추려봤어요.
+#define ARMCTRL_0_MAIL0_BASE     (ARMCTRL_0_SBM_BASE + 0x80)  /* User 0 (ARM)'s Mailbox 0 */
+
+아래는 유용한 정보만 추려봤어요.
 
 RPi 로우레벨 자료가 잔뜩 모아져 있어요:  
 https://www.raspberrypi.org/forums/viewtopic.php?f=72&t=72260
