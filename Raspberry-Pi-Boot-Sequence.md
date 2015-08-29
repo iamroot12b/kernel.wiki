@@ -31,7 +31,7 @@ https://www.raspberrypi.org/documentation/hardware/raspberrypi/schematics/README
   > => 지난번 최재원씨가 raspberry pi에 대해 hypmode을 설정하여 동작구현을 확인 및 시연을 한적이 있는데..
    hypmode 설정하는 코드를 확인해보니 이 또한 kernel.img을 0x8000에 이미지 start address로 loading합니다.
 
-소스 코드 발췌(코드 출처 링크 또는 경로 알려주시면 좋을 것 같아요):
+소스 코드 발췌(https://github.com/slp/rpi2-hyp-boot/blob/master/rpi2-hyp-boot.S):
 
 	/*! @brief <enable hyp mode assembler source code , 필요한 부분 발췌 >
 	 * 
