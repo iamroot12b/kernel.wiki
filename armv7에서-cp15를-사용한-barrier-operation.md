@@ -10,7 +10,7 @@ http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.faqs/ka14041.html
     mov r0, #0
     mcr p15, 0, r0, c7, c5, 4 @ ISB
 
-그래서 github linux repository에서 해당 코드를 처음 commit한 log를 찾아서 작성자분에게 email을 보내서 물어보았는데 하루만에 답변을 주셨네요~ 무려 8년적에 작성된 코드였는데 linux contributor의 실력도 실력이지만, 프로그래머로써 배울점도 많은 것 같다는 생각이 들었습니다.
+그래서 github linux repository에서 해당 코드를 처음 commit한 log (https://github.com/torvalds/linux/commit/7d09e85448dfa78e3e58186c934449aaf6d49b50) 를 찾아서 작성자분에게 email을 보내서 물어보았는데 하루만에 답변을 주셨네요~ 무려 8년적에 작성된 코드였는데 linux contributor의 실력도 실력이지만, 프로그래머로써 배울점도 많은 것 같다는 생각이 들었습니다.
 
 아래는 메일 회신받은 내용 입니다.
 
@@ -23,8 +23,7 @@ http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.faqs/ka14041.html
 > > line.
 > > There are some barrier instructions in linux/arch/arm/boot/compress/head.S and
 > > I found the initial commit on it is from you.
-> > The github link is as follows https://github.com/torvalds/linux/commit/
-> > 7d09e85448dfa78e3e58186c934449aaf6d49b50
+> > The github link is as follows https://github.com/torvalds/linux/commit/7d09e85448dfa78e3e58186c934449aaf6d49b50
 > > I know it was written approximately 8 years ago. However, the code works very
 > > well until now.
 > 
@@ -63,14 +62,19 @@ http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.faqs/ka14041.html
 > > what you want it to be?
 > > How do you think about that mrc, mov and mcr(cp15 isb) instructions can be
 > > replaced by isb instruction supported by arm?
-> > ---------------
+
 > > __armv7_mmu_cache_on:
+
 > > ...
+
 > > mcr p15, 0, r0, c1, c0, 0 @ load control register
+
 > > mrc p15, 0, r0, c1, c0, 0 @ and read it back
+
 > > mov r0, #0
+
 > > mcr p15, 0, r0, c7, c5, 4 @ ISB
-> > ---------------
+
 > 
 > An ISB is enough, at least for ARMv6/v7 CPUs. I think I just copied that
 > code from the arch/arm/kernel/head.S __turn_mmu_on where it does the
