@@ -13,6 +13,12 @@ http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.faqs/ka14041.html
 
 그래서 github linux repository에서 해당 코드를 처음 commit한 log (https://github.com/torvalds/linux/commit/7d09e85448dfa78e3e58186c934449aaf6d49b50) 를 찾아서 작성자분에게 email을 보내서 물어보았는데 하루만에 답변을 주셨네요~ 무려 8년적에 작성된 코드였는데 linux contributor의 실력도 실력이지만, 프로그래머로써 배울점도 많은 것 같다는 생각이 들었습니다.
 
+결론을 요약하면 아래와 같습니다.
+
+armv7에서 cp15 barrier operation이 deprecated 되었다고 해도, 이미 사용하는 legacy code(for example, android)가 많이 있어서 앞으로도 완전히 배제할 순 없을 것이다. 그리고 __armv7_mmu_cache_on 레이블은 armv7 뿐만 아니라, armv6 에서도 이부분으로 진입할 수 있다(이 부분은 전혀 예상치 못했었네요).
+
+mcr, mrc, mov, mcr barrier instructions은 isb 하나로 대체할 수 있을 것이다. virtualization 그리고 mmu instruction에 trap을 발생시키지 않는 한 성능상 크게 이슈는 없을 것이다.
+
 아래는 메일 회신받은 내용 입니다.
 
 > Hi Jaewon,
@@ -88,10 +94,3 @@ http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.faqs/ka14041.html
 > 
 > --
 > Catalin
-
-
-결론을 요약하면 아래와 같겠네요.
-
-armv7에서 cp15 barrier operation이 deprecated 되었다고 해도, 이미 사용하는 legacy code(for example, android)가 많이 있어서 앞으로도 완전히 배제할 순 없을 것이다. 그리고 __armv7_mmu_cache_on 레이블은 armv7 뿐만 아니라, armv6 에서도 이부분으로 진입할 수 있다(이 부분은 전혀 예상치 못했었네요).
-
-mcr, mrc, mov, mcr barrier instructions은 isb 하나로 대체할 수 있을 것이다. virtualization 그리고 mmu instruction에 trap을 발생시키지 않는 한 성능상 크게 이슈는 없을 것이다.
