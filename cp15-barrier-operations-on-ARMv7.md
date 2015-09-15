@@ -3,6 +3,7 @@ __armv7_mmu_cache_on 레이블에 있는 코드중에 cp15를 이용한 barrier 
 http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.faqs/ka14041.html
 
 그리고 아래 코드처럼 r0를 mcr로 저장 후, mrc로 r0에 읽어 이것을 다시 0으로 초기화 한 뒤 barrier operation 하는 코드가 있는데 이 코드의 목적에도 궁금했습니다.
+
     __armv7_mmu_cache_on:
     ...
     mcr p15, 0, r0, c1, c0, 0 @ load control register
