@@ -11,7 +11,7 @@ http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.faqs/ka14041.html
     mov r0, #0
     mcr p15, 0, r0, c7, c5, 4 @ ISB
 
-그래서 github linux repository에서 해당 코드를 처음 commit한 log (https://github.com/torvalds/linux/commit/7d09e85448dfa78e3e58186c934449aaf6d49b50) 를 찾아서 작성자분에게 email을 보내서 물어보았는데 하루만에 답변을 주셨네요~ 무려 8년적에 작성된 코드였는데 linux contributor의 실력도 실력이지만, 프로그래머로써 배울점도 많은 것 같다는 생각이 들었습니다.
+그래서 github linux repository에서 해당 코드를 처음 commit한 log (https://github.com/torvalds/linux/commit/7d09e85448dfa78e3e58186c934449aaf6d49b50) 를 찾아서 작성자분에게 email을 보내서 물어보았는데 하루 만에 답변을 주셨네요~ 무려 8년 전에 작성한 코드였는데 linux contributor의 실력도 실력이지만, 프로그래머로서 배울점도 많은 것 같다는 생각이 들었습니다.
 
 결론을 요약하면 아래와 같습니다.
 
