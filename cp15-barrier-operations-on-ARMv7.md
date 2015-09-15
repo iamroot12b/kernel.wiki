@@ -88,3 +88,10 @@ http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.faqs/ka14041.html
 > 
 > --
 > Catalin
+
+
+결론을 요약하면 아래와 같겠네요.
+
+armv7에서 cp15 barrier operation이 deprecated 되었다고 해도, 이미 사용하는 legacy code(for example, android)가 많이 있어서 앞으로도 완전히 배제할 순 없을 것이다. 그리고 __armv7_mmu_cache_on 레이블은 armv7 뿐만 아니라, armv6 에서도 이부분으로 진입할 수 있다(이 부분은 전혀 예상치 못했었네요).
+
+mcr, mrc, mov, mcr barrier instructions은 isb 하나로 대체할 수 있을 것이다. virtualization 그리고 mmu instruction에 trap을 발생시키지 않는 한 성능상 크게 이슈는 없을 것이다.
