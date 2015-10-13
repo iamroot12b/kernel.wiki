@@ -36,10 +36,25 @@ arch/arm/boot/Makefile:
 
 26번째 슬라이드: ~~256바이트로 정렬하는 이유는? (아마도 압출풀 때의 블럭 크기?)~~ ALIGN256(reloc_code_end - restart)만큼 띄우는 이유는?
 
+-> linux commit message를 봐도 잘 이해가 안되네요;; 코드를 덮어쓸 가능성이 있다는것 같은데. 원문은 아래와 같습니다.
+
+-> If the zImage load address is slightly below the relocation address,
+there is a risk for the copied data to overwrite the copy loop or
+cache flush code that the relocation process requires.  Always
+bump the relocation address by the size of that code to avoid this
+issue. (https://github.com/torvalds/linux/commit/adcc25915b98e5752d51d66774ec4a61e50af3c5)
+
 28번째 슬라이드: 하위 31비트를 클리어하는 이유는 캐시 라인에 맞춰 연산의 효율을 높이기 위함이 아닐까요? 
 
 31번째 슬라이드: 역시 캐시활용 최적화 언급하면 좋을듯. 
 
+-> 저도 캐시라인을 고려한 align일 것 같다고 생각합니다. head.S를 보면 armv4부터 cache가 있으니 재배치 할때 효율적일 것 같습니다.
+
 38번째 슬라이드: cmp와 bhi명령 사이에 stmdb 명령을 넣은 이유는? ldmdb -> stmdb -> cmp -> bhi
 
+-> 저도 의문이 드는 코드이긴한데요. 추측으로는 out-of-order processing을 고려한 코드이지 않을까요? out-of-order processing을 지원하는 core라면 ldmdb -> stmdb -> cmp -> bhi 순서로 instruction 이 있다고 하더라도 ldmdb와 stmdb 사이에 dependency가 없는 cmp 연산을 먼저 처리할 수 있지만, head.S의 restart label은 out-of-order를 지원하지 않는 core도 진입하는 코드라서 dependency가 없는 cmp를 stmdb보다 먼저 처리하는 것 같습니다.
+
 위키를 어떤식으로 활용하면 좋을지 잘 모르겠어서 하단에 그냥 붙입니다. 부적절하다면 수정해주시거나 삭제해주세요.
+
+-> 저도 wiki에 작성하긴 했는데 issues로 만들걸 그랬나봐요~ 댓글 형식으로 나눠져 있지 않아서 한눈에 보기가 쉽지는 않네요~
+이건 다음 스터디때 같이 얘기해보는 것도 좋을 것 같아요.
